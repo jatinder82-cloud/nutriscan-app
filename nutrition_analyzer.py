@@ -58,7 +58,8 @@ Rules:
 
 
 def _client() -> anthropic.Anthropic:
-    key = os.getenv("ANTHROPIC_API_KEY")
+    import streamlit as st  
+    key = os.environ.get("ANTHROPIC_API_KEY") or st.secrets.get("ANTHROPIC_API_KEY")
     if not key:
         raise ValueError("ANTHROPIC_API_KEY not set in .env file")
     return anthropic.Anthropic(api_key=key)
